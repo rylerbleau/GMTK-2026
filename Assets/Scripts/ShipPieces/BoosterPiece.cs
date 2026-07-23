@@ -15,5 +15,7 @@ public class BoosterPiece : PieceBase
         pieceName = "Booster";
         sprite = spriteObject.GetComponent<Sprite>();
 
+        
+
     }
 }

@@ -12,13 +12,12 @@ public class BuildMenuManager : MonoBehaviour
     [SerializeField] private Sprite menuOption3;
 
 
-    [SerializeField] private Button button1;
-    [SerializeField] private Button button2;
-    [SerializeField] private Button button3;
-
-    public void AttachBuildPieceToCursor()
+    
+    
+    public void AttachBuildPieceToCursor(GameObject prefab)
     {
-
+      
+        BuildController.instance.SetAttachedPiece(prefab);
     }
 
 

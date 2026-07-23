@@ -128,5 +128,20 @@ public class ShipMeshGenerator : MonoBehaviour
     
     }
 
+    public Vector3 CalculateCenter()
+    {
+        Vector3 center = Vector3.zero;
+
+        foreach (var v in vertices)
+        {
+            center += v;
+        }
+
+        center /= vertices.Length;
+
+        return center;
+
+    }
+
 
 }

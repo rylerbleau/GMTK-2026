@@ -16,10 +16,19 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "MouseMove",
-                    "type": "Value",
+                    "name": "RightClick",
+                    "type": "Button",
                     "id": "9b31771b-029b-45aa-98da-a97857c07518",
-                    "expectedControlType": "Vector2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "LeftClick",
+                    "type": "Button",
+                    "id": "aad1e6d5-7d02-4099-bcfa-d4ee207dde7a",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
@@ -40,11 +49,22 @@
                 {
                     "name": "",
                     "id": "0d71915b-1085-46c4-b718-23620597da09",
-                    "path": "<Mouse>/position",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "MouseMove",
+                    "action": "RightClick",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "206cd26b-bb0a-4f84-b8b0-ec942cf3b8fc",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LeftClick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
