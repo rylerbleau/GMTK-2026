@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class BuildMenuManager : MonoBehaviour
 {
-    [SerializeField] private Canvas canvas;
+    [SerializeField] private Image menu;
     //[SerializeField] private Image menuItemPrefab;
 
 
@@ -12,8 +12,25 @@ public class BuildMenuManager : MonoBehaviour
     [SerializeField] private Sprite menuOption3;
 
 
-    
-    
+    private void Start()
+    {
+        
+        menu.gameObject.SetActive(false);
+        
+        GameManager.instance.onStartBuildMode += StartBuildMode;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.instance.onStartBuildMode -= StartBuildMode;
+
+    }
+
+    private void StartBuildMode()
+    {
+        menu.gameObject.SetActive(true);
+
+    }
     public void AttachBuildPieceToCursor(GameObject prefab)
     {
       

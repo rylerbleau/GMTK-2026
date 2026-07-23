@@ -1,3 +1,4 @@
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,6 +24,7 @@ public struct Edge
 public class ShipMeshGenerator : MonoBehaviour
 {
     private Vector3[] vertices;
+    private Vector2[] verticesVec2;
     private Vector2[] uvs;
     private int[] triangles;
     private Edge[] edges;
@@ -49,31 +51,39 @@ public class ShipMeshGenerator : MonoBehaviour
 
     public void PrepareMesh()
     {
-        
+       
+       
 
 
         vertices = new Vector3[]
 
         {
-            new Vector3(0, 0, 0), // Bottom-Left  (Index 0)
-            new Vector3(0, 1, 0), // Top-Left     (Index 1)
-            new Vector3(1, 1, 0), // Top-Right    (Index 2)
-            new Vector3(1, 0, 0)  // Bottom-Right (Index 3)
+            new Vector3(0, 0, 0), 
+            new Vector3(0, 1, 0), 
+            new Vector3(1, 1, 0), 
+            new Vector3(1, 0, 0),
+            new Vector3(1, -1, 0),
+            new Vector3(0,-1,0)
+           
+
+
+
+
         };
 
-        triangles = new int[]
-        {
-            0, 1, 2, // First Triangle (BL -> TL -> TR)
-            0, 2, 3  // Second Triangle (BL -> TR -> BR)
-        };
+        /* triangles = new int[]
+         {
+             0, 1, 2, // First Triangle (BL -> TL -> TR)
+             0, 2, 3  // Second Triangle (BL -> TR -> BR)
+         };
 
-        uvs = new Vector2[]
-        {
-            new Vector2(0, 0), // Vertex 0
-            new Vector2(0, 1), // Vertex 1
-            new Vector2(1, 1), // Vertex 2
-            new Vector2(1, 0)  // Vertex 3
-        };
+         uvs = new Vector2[]
+         {
+             new Vector2(0, 0), // Vertex 0
+             new Vector2(0, 1), // Vertex 1
+             new Vector2(1, 1), // Vertex 2
+             new Vector2(1, 0)  // Vertex 3
+         };*/
 
         /*edges = new Edge[]
         {
@@ -86,7 +96,11 @@ public class ShipMeshGenerator : MonoBehaviour
 
         };*/
 
-        PrepareEdgeData();
+
+        GenerateVerticesVec2();
+        GenerateUVs();
+        GenerateTriangles();
+        GenerateEdges();
     }
 
     private void GenerateMesh()
@@ -99,7 +113,7 @@ public class ShipMeshGenerator : MonoBehaviour
 
         mesh.vertices = vertices;
         mesh.triangles = triangles;
-        mesh.uv = uvs;
+        //mesh.uv = uvs;
 
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
@@ -109,7 +123,7 @@ public class ShipMeshGenerator : MonoBehaviour
 
     }
 
-    private void PrepareEdgeData()
+    private void GenerateEdges()
     {
         edges = new Edge[vertices.Length];
 
@@ -118,6 +132,48 @@ public class ShipMeshGenerator : MonoBehaviour
             int s = i;
             int e = i >= vertices.Length-1 ? 0 : i + 1;   // loop back around
             edges[i] = new Edge(vertices[s], vertices[e]);
+        }
+    }
+
+    private void GenerateVerticesVec2()
+    {
+        verticesVec2 = new Vector2[vertices.Length];
+        for(int i = 0; i<vertices.Length; i++)
+        {
+            int j = vertices.Length - 1 - i;
+            verticesVec2[i] = new Vector2(vertices[i].x, vertices[i].y);
+        }
+       
+    }
+
+    private void GenerateTriangles()
+    {
+
+        Triangulator tr = new Triangulator(verticesVec2);
+        triangles = tr.Triangulate();
+        /*triangles = new int[vertices.Length * 3];
+        int triangleCount = 0;
+
+
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            int startingIndex = i + (triangleCount * 3);
+            for(int j = 0; j < 3; j++)
+            {
+                int vertexIndex = i + j;
+                if(vertexIndex >= vertices.Length - 1) vertexIndex = vertexIndex - vertices.Length - 1;
+                triangles[startingIndex + j] = vertexIndex;
+            }
+            triangleCount++;
+        }*/
+    }
+
+    private void GenerateUVs()
+    {
+        uvs = new Vector2[vertices.Length];
+        for(int i = 0; i < vertices.Length; i++)
+        {
+            uvs[i] = new Vector2(vertices[i].x, vertices[i].y);
         }
     }
 
