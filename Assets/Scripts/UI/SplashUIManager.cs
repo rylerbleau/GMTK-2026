@@ -6,7 +6,9 @@ public class SplashUIManager : MonoBehaviour
     [SerializeField] private UIPlanetRotate planet;
     [SerializeField] private UIButtonOrbit button1;
     [SerializeField] private UIButtonOrbit button2;
+    [SerializeField] private UIButtonOrbit button3; 
 
+    [SerializeField] private float timeToPrepare;
 
     private void Start()
     {
@@ -22,19 +24,32 @@ public class SplashUIManager : MonoBehaviour
     private void GetRidOfUI()
     {
         planet.GetRidOfUI();
-        button1.GetRidOfUI();
-        button2.GetRidOfUI();
+        button1.gameObject.SetActive(false);
+        button2.gameObject.SetActive(false);
+        button3.gameObject.SetActive(false);
+        StartCoroutine(DelayedCall());
     }
 
-    IEnumerator DelayedCall(float delay)
+    private void StartUI()
     {
-        yield return new WaitForSeconds(delay);
+        planet.ResetUI();
+        button1.gameObject.SetActive(true);
+        button2.gameObject.SetActive(true);
+        button3.gameObject.SetActive(true);
+
+    }
+
+    IEnumerator DelayedCall()
+    {
+        yield return new WaitForSeconds(timeToPrepare);
 
         StartBuildMode();
     }
 
     void StartBuildMode()
     {
+        Debug.Log("PREPARE BUILD MODE");
+        planet.gameObject.SetActive(false);
         GameManager.instance.PrepareForBuildMode();
     }
 }

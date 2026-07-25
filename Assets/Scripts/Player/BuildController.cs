@@ -6,28 +6,42 @@ using System.Collections.Generic;
 
 public class BuildController : MonoBehaviour
 {
-    private PlayerControls playerControls;
+    
+    
+    // mesh
     private Edge[] edges;
     private Vector3 meshCenter;
+
+
+    // Snapping
     private GameObject snapMarkerObject;
     private int snapEdgeIndex;
-    [SerializeField] private GameObject snapMarkerPrefab;
     private SnapMarker snapMarker;
+    private float maxSnapDistance = 100f;
+
+    [SerializeField] private GameObject snapMarkerPrefab;
     [SerializeField] private int snapPointsPerEdge = 4;
     [SerializeField] private float snapPointInterval = 0.25f;
 
+    // piece management
+    private PieceBase attachedPiece;
+    private PieceBase[] activePieces = new PieceBase[8];
+
+    // delegates
     public delegate void OnPieceAttachedCursor(bool attached);
     public OnPieceAttachedCursor onPieceAttachedCursor;
 
-
-    private PieceBase[] activePieces = new PieceBase[8];
-
+    // other
+    private PlayerControls playerControls;
     public static BuildController instance;
 
+    // build Timer
+    [SerializeField] private float timeToBuild;
+    private float curTime;
+    private int nextWholeNum;
 
-    private float maxSnapDistance = 100f;
 
-    private PieceBase attachedPiece;
+
 
 
     private void Awake()
@@ -44,6 +58,7 @@ public class BuildController : MonoBehaviour
         snapMarkerObject.SetActive(false);
         snapMarker = snapMarkerObject.GetComponent<SnapMarker>();
         GameManager.instance.onStartBuildMode += StartBuildMode;
+        GameManager.instance.onPrepareForBuildMode += PrepareForBuildMode;
 
         if(snapPointsPerEdge > 0)
         {
@@ -51,6 +66,14 @@ public class BuildController : MonoBehaviour
         }
 
         snapEdgeIndex = -1;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.instance.onStartBuildMode += StartBuildMode;
+        GameManager.instance.onPrepareForBuildMode -= PrepareForBuildMode;
+
+
     }
 
     private void OnRightClick()
@@ -97,11 +120,7 @@ public class BuildController : MonoBehaviour
 
     }
 
-    private void OnDisable()
-    {
-        GameManager.instance.onStartBuildMode += StartBuildMode;
-
-    }
+   
 
 
     public PieceBase[] GetActivePieces()
@@ -109,13 +128,22 @@ public class BuildController : MonoBehaviour
         return activePieces;
     }
 
-    private void StartBuildMode()
+    private void PrepareForBuildMode()
     {
-        ShipMeshGenerator shipMeshGenerator = this.GetComponent<ShipMeshGenerator>();   
+        ShipMeshGenerator shipMeshGenerator = this.GetComponent<ShipMeshGenerator>();
         edges = shipMeshGenerator.GetEdges();
         meshCenter = shipMeshGenerator.CalculateCenter();
 
         GetComponent<Rigidbody2D>().centerOfMass = meshCenter;
+
+
+
+    }
+
+    private void StartBuildMode()
+    {
+        curTime = timeToBuild;
+        nextWholeNum = (int)curTime;
 
     }
 
@@ -220,12 +248,36 @@ public class BuildController : MonoBehaviour
         attachedPiece.transform.rotation = snapMarkerObject.transform.rotation;
     }
 
+
+    private void ProgressTimer(float dt)
+    {
+        curTime -= dt;
+        
+        
+        if (curTime <= 0.0f)
+        {
+            GameManager.instance.EnterShipMode();
+            return;
+        }
+
+        if(curTime < nextWholeNum)
+        {
+            Debug.Log(nextWholeNum + " Seconds remaining");
+            nextWholeNum = (int)curTime;
+        }
+
+        
+
+
+    }
+
     private void FixedUpdate()
     {
         if(GameManager.instance.State == GAME_STATE.BUILD)
         {
             HandleSnapping();
             PieceFollowCursor();
+            ProgressTimer(Time.deltaTime);
         }
 
         

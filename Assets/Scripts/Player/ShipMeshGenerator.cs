@@ -45,14 +45,14 @@ public class ShipMeshGenerator : MonoBehaviour
     private void Start()
     {
         
-        GameManager.instance.onStartBuildMode += GenerateMesh;
+        GameManager.instance.onPrepareForBuildMode += GenerateMesh;
         PrepareMesh();
 
     }
 
     private void OnDisable()
     {
-        GameManager.instance.onStartBuildMode -= GenerateMesh;
+        GameManager.instance.onPrepareForBuildMode -= GenerateMesh;
 
     }
 

@@ -1,19 +1,16 @@
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
 
-public struct CameraMovement
+public struct CamMoveData
 {
-    public Vector3 startPos;
-    public Vector3 endPos;
-    public float timeToTraverse;
+    public Transform trackingTarget;
     public float targetOrtho;
 
-    public CameraMovement(Vector3 _startPos, Vector3 _endPos, float _timeToTraverse, float _targetOrtho)
+    public CamMoveData(Transform _trackingTarget, float _targetOrtho)
     {
-        startPos = _startPos;
-        endPos = _endPos;
-        timeToTraverse = _timeToTraverse;
+        trackingTarget = _trackingTarget;
         targetOrtho = _targetOrtho;
 
     }
@@ -22,33 +19,56 @@ public struct CameraMovement
 public class CameraController : MonoBehaviour
 {
 
+    [SerializeField] public Dictionary<string, CamMoveData> cameraTargets = new Dictionary<string, CamMoveData>();
+    [SerializeField] private List<Transform> camMovementTransforms = new List<Transform>();
+
     float targetOrtho;
 
     [SerializeField] private CinemachineCamera cinemachineCam;
-    private CameraMovement activeCameraMovement;
+
+    private CamMoveData defaultCamMoveData;
 
 
     private void Start()
     {
         targetOrtho = cinemachineCam.Lens.OrthographicSize;
+        defaultCamMoveData = new CamMoveData(cinemachineCam.Target.TrackingTarget, cinemachineCam.Lens.OrthographicSize);
+
+        CameraMovement[] children = GetComponentsInChildren<CameraMovement>(true);
+
+        foreach (CameraMovement child in children)
+        {
+            cameraTargets.Add(child.gameObject.name, child.GetCamMoveData());
+        }
+        
+
+       
+
+        
     }
-    public void StartCameraMovement(CameraMovement _movement)
+    public void StartCameraMovement(string key)
     {
 
-    }
+        CamMoveData movement = new CamMoveData();
 
-    public void SetTrackingTarget(Transform _target)
-    {
+        if (key == "Default") movement = defaultCamMoveData;
+
+        else if (cameraTargets.TryGetValue(key, out CamMoveData _movement))
+        {
+            movement = _movement;
+
+        }
+
+        else Debug.LogError("No Such CamMoveData");
+
         CameraTarget camTarget = new CameraTarget();
-        camTarget.TrackingTarget = _target;
+        camTarget.TrackingTarget = movement.trackingTarget;
         cinemachineCam.Target = camTarget;
-    }
 
-    public void SetTargetOrtho(float _ortho)
-    {
-        targetOrtho = _ortho;
-    }
+        targetOrtho = movement.targetOrtho;
 
+
+    }
 
     public void LerpOrtho(float dt)
     {

@@ -51,12 +51,24 @@ public class GameManager : MonoBehaviour
     {
         State = GAME_STATE.BUILD;
         onStartBuildMode?.Invoke();
+
+        cameraController.StartCameraMovement("Default");
     }
 
     public void PrepareForBuildMode()
     {
         State = GAME_STATE.TRANSITION;
         onPrepareForBuildMode?.Invoke();
+
+        cameraController.StartCameraMovement("LevelOverview");
+        StartCoroutine(PauseOnLevelView());
+    }
+
+    IEnumerator PauseOnLevelView()
+    {
+        yield return new WaitForSeconds(3);
+
+        EnterBuildMode();
     }
 
     public void EnterShipMode()
@@ -65,7 +77,7 @@ public class GameManager : MonoBehaviour
         State = GAME_STATE.SHIP;
         onStartShipMode?.Invoke();
 
-        cameraController.SetTargetOrtho(15.0f);
+        cameraController.StartCameraMovement("LevelOverview");
     }
 
     public void QuitGame()

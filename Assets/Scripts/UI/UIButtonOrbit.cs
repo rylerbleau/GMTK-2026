@@ -14,7 +14,7 @@ public class UIButtonOrbit : MonoBehaviour
     [SerializeField] private float angle;
 
     private Vector2 vel;
-    private RectTransform startingRect;
+    private Vector2 startingPos;
 
     private RectTransform rt;
 
@@ -23,14 +23,14 @@ public class UIButtonOrbit : MonoBehaviour
     {
         homingTarget = orbittingPosition;
         rt = GetComponent<RectTransform>();
-        startingRect = rt;
+        startingPos = rt.anchoredPosition;
         
     }
 
 
     private void RestartUI()
     {
-        // TODO cache starting values and reset them here
+        rt.anchoredPosition = startingPos;
     }
 
 
@@ -62,11 +62,7 @@ public class UIButtonOrbit : MonoBehaviour
         orbittingPosition.anchoredPosition = orbitCenter.anchoredPosition + offset;
     }
 
-    public void GetRidOfUI()
-    {
-        homingTarget = startingRect;
-
-    }
+    
 
     private void FixedUpdate()
     {

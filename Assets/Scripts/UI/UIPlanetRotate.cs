@@ -31,12 +31,12 @@ public class UIPlanetRotate : MonoBehaviour
 
     private void Start()
     {
-        GameManager.instance.onStartGame += GetRidOfUI;
+    
     }
 
     private void OnDisable()
     {
-        GameManager.instance.onStartGame -= GetRidOfUI;
+   
     }
 
     public void ResetUI()
