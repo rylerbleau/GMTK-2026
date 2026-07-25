@@ -7,11 +7,18 @@ public struct Edge
 {
     public Vector3 start;
     public Vector3 end;
+    public Vector3 normal;
+    public bool isValid;
 
     public Edge(Vector3 s, Vector3 e)
     {
+        isValid = true;
+
         start = s;
         end = e;
+
+        Vector3 v = e - s;
+        normal = new Vector3(-v.y, v.x, 0);
     }
 
     
@@ -32,7 +39,7 @@ public class ShipMeshGenerator : MonoBehaviour
     public string meshName = "Runtime2DShape";
 
 
-
+    public Color shipColour;
   
 
     private void Start()
@@ -59,16 +66,28 @@ public class ShipMeshGenerator : MonoBehaviour
 
         {
             new Vector3(0, 0, 0), 
-            new Vector3(0, 1, 0), 
+            new Vector3(0, 1, 0),
+            new Vector3(0,2,0),
+            new Vector3(0,3,0),
+            new Vector3(0,4,0),
+            new Vector3(1,4,0),
+            new Vector3(1,3,0),
+            new Vector3(1,2,0),
+
             new Vector3(1, 1, 0), 
             new Vector3(1, 0, 0),
             new Vector3(1, -1, 0),
             new Vector3(0,-1,0),
-            new Vector3(-1,-1,0)
-           
-
-
-
+            new Vector3(-1,-1,0),
+            new Vector3(-2,-1,0),
+            new Vector3(-3,-1,0),
+            new Vector3(-4,-1,0),
+            new Vector3(-5,-1,0),
+            new Vector3(-5,0,0),
+            new Vector3(-4,0,0),
+            new Vector3(-3,0,0),
+            new Vector3(-2,0,0),
+            new Vector3(-1,0,0),
 
         };
 
@@ -97,7 +116,7 @@ public class ShipMeshGenerator : MonoBehaviour
         mesh.RecalculateBounds();
 
         GetComponent<MeshFilter>().mesh = mesh;
-        GetComponent<MeshRenderer>().material.color = Color.red;
+        GetComponent<MeshRenderer>().material.color = shipColour;
 
     }
 

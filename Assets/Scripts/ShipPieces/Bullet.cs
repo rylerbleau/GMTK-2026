@@ -2,15 +2,20 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float bulletLifetime;
+    private float timeTilDeath;
+
+    private void Start()
     {
-        
+        timeTilDeath = bulletLifetime;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void FixedUpdate()
     {
-        
+        timeTilDeath -= Time.deltaTime;
+        if (timeTilDeath < 0)
+        {
+            Destroy(gameObject);
+        }
     }
 }

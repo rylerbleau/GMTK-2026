@@ -9,10 +9,15 @@ public class BuildController : MonoBehaviour
     private PlayerControls playerControls;
     private Edge[] edges;
     private Vector3 meshCenter;
-    private GameObject snapMarker;
+    private GameObject snapMarkerObject;
+    private int snapEdgeIndex;
     [SerializeField] private GameObject snapMarkerPrefab;
+    private SnapMarker snapMarker;
     [SerializeField] private int snapPointsPerEdge = 4;
     [SerializeField] private float snapPointInterval = 0.25f;
+
+    public delegate void OnPieceAttachedCursor(bool attached);
+    public OnPieceAttachedCursor onPieceAttachedCursor;
 
 
     private PieceBase[] activePieces = new PieceBase[8];
@@ -35,40 +40,61 @@ public class BuildController : MonoBehaviour
     void Start()
     {
         playerControls = new PlayerControls();
-        snapMarker = Instantiate(snapMarkerPrefab); 
-        snapMarker.SetActive(false);
+        snapMarkerObject = Instantiate(snapMarkerPrefab);
+        snapMarkerObject.SetActive(false);
+        snapMarker = snapMarkerObject.GetComponent<SnapMarker>();
         GameManager.instance.onStartBuildMode += StartBuildMode;
 
         if(snapPointsPerEdge > 0)
         {
             snapPointInterval = 1.0f/(snapPointsPerEdge+1);
         }
+
+        snapEdgeIndex = -1;
     }
 
     private void OnRightClick()
     {
+        CancelAttachedPiece();
+    }
+
+    public void CancelAttachedPiece()
+    {
         if (attachedPiece == null) return;
         Destroy(attachedPiece.gameObject);
         attachedPiece = null;
+        onPieceAttachedCursor?.Invoke(false);
     }
 
+    
+        
     private void OnLeftClick()
     {
-        if(attachedPiece == null) return;
+        PlacePiece();
+    }
+
+    private void PlacePiece()
+    {
+        if (EventSystem.current.IsPointerOverGameObject()) return;
+        if (attachedPiece == null) return;
+
+        if (!edges[snapEdgeIndex].isValid) return;
 
         attachedPiece.transform.SetParent(transform, false);
-        for(int i = 0; i < activePieces.Length; i++)
+        for (int i = 0; i < activePieces.Length; i++)
         {
             if (activePieces[i] == null)
             {
                 activePieces[i] = attachedPiece;
+                edges[snapEdgeIndex].isValid = false;
                 break;
             }
 
         }
 
-
+        onPieceAttachedCursor?.Invoke(false);
         attachedPiece = null;
+
     }
 
     private void OnDisable()
@@ -97,12 +123,12 @@ public class BuildController : MonoBehaviour
     {
         GameObject g = Instantiate(prefab);
         attachedPiece = g.GetComponent<PieceBase>();
-        
+        onPieceAttachedCursor?.Invoke(true);
         
     }
 
 
-    private bool GetClosestEdge(out Vector3 closestPoint, out Vector3 normal)
+    private bool GetClosestEdge(out Vector3 closestPoint, out Vector3 normal, out int edgeIndex)
     {
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
@@ -111,13 +137,14 @@ public class BuildController : MonoBehaviour
         normal = Vector3.zero;
         float bestDistance = Mathf.Infinity;
         bool foundPoint = false;
+        edgeIndex = -1;
 
         for (int i = 0; i < edges.Length; i++)
         {
 
-            Edge edge = edges[i];
-            Vector3 AB = edge.end - edge.start;
-            Vector3 AM = worldPos - edge.start;
+            Edge curEdge = edges[i];
+            Vector3 AB = curEdge.end - curEdge.start;
+            Vector3 AM = worldPos - curEdge.start;
 
             float t = Vector3.Dot(AM, AB) / AB.sqrMagnitude;
 
@@ -126,19 +153,20 @@ public class BuildController : MonoBehaviour
             if(t == 1.0f) t = 1.0f - snapPointInterval;
             else if(t == 0.0f) t = 0.0f + snapPointInterval;
 
-            Vector3 currentPoint = edge.start + AB * t;
+            Vector3 currentPoint = curEdge.start + AB * t;
 
             float distance = Vector3.Distance(worldPos, currentPoint);
 
             Vector3 edgeDirection = AB.normalized;
             Vector3 currentNormal = new Vector3(-edgeDirection.y, edgeDirection.x, 0);
+                
 
-            Vector3 midpoint = (edge.start + edge.end) * 0.5f;
+            Vector3 midpoint = (curEdge.start + curEdge.end) * 0.5f;
             if (Vector3.Dot(currentNormal, midpoint - meshCenter) < 0)
             {
                 currentNormal = -currentNormal;
             }
-
+            currentNormal = edges[i].normal; // ?
 
             if (distance < bestDistance && distance <= maxSnapDistance)
             {
@@ -147,6 +175,7 @@ public class BuildController : MonoBehaviour
                 closestPoint = currentPoint;
                 normal = currentNormal;
                 foundPoint = true;
+                edgeIndex = i;
                 
             }
         }
@@ -160,21 +189,26 @@ public class BuildController : MonoBehaviour
 
     private void HandleSnapping()   // called every frame
     {
-        if (GetClosestEdge(out Vector3 closestPoint, out Vector3 normal))
+        if (GetClosestEdge(out Vector3 closestPoint, out Vector3 normal, out int _snapEdgeIndex))
         {
+
             Debug.Log("snapping");
-            snapMarker.SetActive(true);
-            snapMarker.transform.position = closestPoint;
+            snapMarkerObject.SetActive(true);
+            snapMarkerObject.transform.position = closestPoint;
+            snapEdgeIndex = _snapEdgeIndex;
             float angle = Mathf.Atan2(normal.y, normal.x) * Mathf.Rad2Deg;
 
-            snapMarker.transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
+            snapMarkerObject.transform.rotation = Quaternion.Euler(0, 0, angle + 90f);
 
+            if (edges[snapEdgeIndex].isValid)  snapMarker.SetColour(Color.green); 
+            else  snapMarker.SetColour(Color.red); 
 
         }
         else
         {
             Debug.Log("not snapping");
-            snapMarker.SetActive(false);
+            snapMarkerObject.SetActive(false);
+            snapEdgeIndex = -1;
         }
     }
 
@@ -182,8 +216,8 @@ public class BuildController : MonoBehaviour
     {
         if (attachedPiece == null) return;
 
-        attachedPiece.transform.position = snapMarker.transform.position;
-        attachedPiece.transform.rotation = snapMarker.transform.rotation;
+        attachedPiece.transform.position = snapMarkerObject.transform.position;
+        attachedPiece.transform.rotation = snapMarkerObject.transform.rotation;
     }
 
     private void FixedUpdate()

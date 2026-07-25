@@ -46,8 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteObject: {fileID: 4528180569916363029}
-  bulletSpawnOffset: {x: 0, y: 0, z: 0}
-  bulletInitialVel: 10
+  bulletSpawnOffset: 0.2
+  bulletInitialVel: 15
   bulletPrefab: {fileID: 6237556667019087695, guid: ade243cdb3a936344a77f99f1a6b6a32, type: 3}
 --- !u!1 &4528180569916363029
 GameObject:

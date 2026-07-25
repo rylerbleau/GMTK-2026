@@ -3,10 +3,13 @@ using UnityEngine;
 public class GunPiece : PieceBase
 {
 
-    Rigidbody2D parentRB;
-    [SerializeField] private Vector3 bulletSpawnOffset;
+    private Rigidbody2D parentRB;
+    [SerializeField] private float bulletSpawnOffset;
     [SerializeField] private float bulletInitialVel;
     [SerializeField] private GameObject bulletPrefab;
+
+
+
 
     public override void ActivatePiece(bool active)
     {
@@ -17,11 +20,12 @@ public class GunPiece : PieceBase
         // TODO: visuals, sounds etc
     }
 
- 
+
     public void FireGun()
     {
-        GameObject bullet = Instantiate(bulletPrefab, transform.position + bulletSpawnOffset, Quaternion.identity);
-        bullet.GetComponent<Rigidbody2D>().linearVelocity = Vector2.down * bulletInitialVel;
+        Vector2 additiveVel = -transform.up * bulletInitialVel;
+        GameObject bullet = Instantiate(bulletPrefab, transform.position + (-transform.up * bulletSpawnOffset), Quaternion.identity);
+        bullet.GetComponent<Rigidbody2D>().linearVelocity = parentRB.linearVelocity + additiveVel;
 
     }
 
@@ -29,4 +33,5 @@ public class GunPiece : PieceBase
     {
         parentRB = _rb;
     }
+
 }
