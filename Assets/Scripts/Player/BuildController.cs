@@ -1,6 +1,8 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class BuildController : MonoBehaviour
 {
@@ -11,6 +13,9 @@ public class BuildController : MonoBehaviour
     [SerializeField] private GameObject snapMarkerPrefab;
     [SerializeField] private int snapPointsPerEdge = 4;
     [SerializeField] private float snapPointInterval = 0.25f;
+
+
+    private PieceBase[] activePieces = new PieceBase[8];
 
     public static BuildController instance;
 
@@ -49,7 +54,20 @@ public class BuildController : MonoBehaviour
 
     private void OnLeftClick()
     {
-        //if (EventSystem.current.IsPointerOverGameObject()) return;
+        if(attachedPiece == null) return;
+
+        attachedPiece.transform.SetParent(transform, false);
+        for(int i = 0; i < activePieces.Length; i++)
+        {
+            if (activePieces[i] == null)
+            {
+                activePieces[i] = attachedPiece;
+                break;
+            }
+
+        }
+
+
         attachedPiece = null;
     }
 
@@ -59,11 +77,19 @@ public class BuildController : MonoBehaviour
 
     }
 
+
+    public PieceBase[] GetActivePieces()
+    {
+        return activePieces;
+    }
+
     private void StartBuildMode()
     {
         ShipMeshGenerator shipMeshGenerator = this.GetComponent<ShipMeshGenerator>();   
         edges = shipMeshGenerator.GetEdges();
         meshCenter = shipMeshGenerator.CalculateCenter();
+
+        GetComponent<Rigidbody2D>().centerOfMass = meshCenter;
 
     }
 

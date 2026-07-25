@@ -63,7 +63,8 @@ public class ShipMeshGenerator : MonoBehaviour
             new Vector3(1, 1, 0), 
             new Vector3(1, 0, 0),
             new Vector3(1, -1, 0),
-            new Vector3(0,-1,0)
+            new Vector3(0,-1,0),
+            new Vector3(-1,-1,0)
            
 
 
@@ -71,30 +72,7 @@ public class ShipMeshGenerator : MonoBehaviour
 
         };
 
-        /* triangles = new int[]
-         {
-             0, 1, 2, // First Triangle (BL -> TL -> TR)
-             0, 2, 3  // Second Triangle (BL -> TR -> BR)
-         };
-
-         uvs = new Vector2[]
-         {
-             new Vector2(0, 0), // Vertex 0
-             new Vector2(0, 1), // Vertex 1
-             new Vector2(1, 1), // Vertex 2
-             new Vector2(1, 0)  // Vertex 3
-         };*/
-
-        /*edges = new Edge[]
-        {
-            new Edge(vertices[0], vertices[1]),
-            new Edge(vertices[1], vertices[2]),
-            new Edge(vertices[2], vertices[3]),
-            new Edge(vertices[3], vertices[0]),
-
-
-
-        };*/
+        
 
 
         GenerateVerticesVec2();

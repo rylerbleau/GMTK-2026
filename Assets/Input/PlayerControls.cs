@@ -118,6 +118,78 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressA"",
+                    ""type"": ""Value"",
+                    ""id"": ""1fce83d1-876e-4e9f-815f-2f4b6fde32fb"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressS"",
+                    ""type"": ""Value"",
+                    ""id"": ""91b5dc3a-c3b5-47c7-92d5-c0261c7dd617"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressD"",
+                    ""type"": ""Value"",
+                    ""id"": ""8358c46d-a1ba-4627-8e42-840dab8d84e8"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressF"",
+                    ""type"": ""Value"",
+                    ""id"": ""4ce0e95d-f4e1-4b7d-bf35-07c5368de711"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressJ"",
+                    ""type"": ""Value"",
+                    ""id"": ""a457394f-4df0-4d4a-bce7-bf4b1b14c38f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressK"",
+                    ""type"": ""Value"",
+                    ""id"": ""0da1e693-4ce1-438e-9800-b9df573d26df"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressL"",
+                    ""type"": ""Value"",
+                    ""id"": ""ba6d32fa-696b-4ef3-abcf-ea2b5508c547"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""KeypressSemiColon"",
+                    ""type"": ""Value"",
+                    ""id"": ""8d0b7598-ef7e-4b18-b3fb-f4e4af4b0a65"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -153,6 +225,94 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""LeftClick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7a61de46-1e0c-47ba-8621-bb53025f2b7b"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressA"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""91fcebcc-ac0e-4f5c-b275-a8fce8447626"",
+                    ""path"": ""<Keyboard>/s"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressS"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7e59e2cf-c6d4-4013-b04f-1a1098097e90"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressD"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4455987a-7b55-4c36-b27a-2f5495c90cd5"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressF"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""b1314679-675e-4527-ad23-b9d3b87824bc"",
+                    ""path"": ""<Keyboard>/j"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressJ"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1ccfa4f6-2fe8-49d0-acad-a8ff7708f8eb"",
+                    ""path"": ""<Keyboard>/k"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressK"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a0ede5b5-e799-46f7-b2a9-24aceff6ebc6"",
+                    ""path"": ""<Keyboard>/l"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressL"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f4b862f9-fcee-4b99-9d78-e84413cf8807"",
+                    ""path"": ""<Keyboard>/semicolon"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""KeypressSemiColon"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -164,6 +324,14 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_BuildMode_Jump = m_BuildMode.FindAction("Jump", throwIfNotFound: true);
         m_BuildMode_RightClick = m_BuildMode.FindAction("RightClick", throwIfNotFound: true);
         m_BuildMode_LeftClick = m_BuildMode.FindAction("LeftClick", throwIfNotFound: true);
+        m_BuildMode_KeypressA = m_BuildMode.FindAction("KeypressA", throwIfNotFound: true);
+        m_BuildMode_KeypressS = m_BuildMode.FindAction("KeypressS", throwIfNotFound: true);
+        m_BuildMode_KeypressD = m_BuildMode.FindAction("KeypressD", throwIfNotFound: true);
+        m_BuildMode_KeypressF = m_BuildMode.FindAction("KeypressF", throwIfNotFound: true);
+        m_BuildMode_KeypressJ = m_BuildMode.FindAction("KeypressJ", throwIfNotFound: true);
+        m_BuildMode_KeypressK = m_BuildMode.FindAction("KeypressK", throwIfNotFound: true);
+        m_BuildMode_KeypressL = m_BuildMode.FindAction("KeypressL", throwIfNotFound: true);
+        m_BuildMode_KeypressSemiColon = m_BuildMode.FindAction("KeypressSemiColon", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -247,6 +415,14 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_BuildMode_Jump;
     private readonly InputAction m_BuildMode_RightClick;
     private readonly InputAction m_BuildMode_LeftClick;
+    private readonly InputAction m_BuildMode_KeypressA;
+    private readonly InputAction m_BuildMode_KeypressS;
+    private readonly InputAction m_BuildMode_KeypressD;
+    private readonly InputAction m_BuildMode_KeypressF;
+    private readonly InputAction m_BuildMode_KeypressJ;
+    private readonly InputAction m_BuildMode_KeypressK;
+    private readonly InputAction m_BuildMode_KeypressL;
+    private readonly InputAction m_BuildMode_KeypressSemiColon;
     /// <summary>
     /// Provides access to input actions defined in input action map "BuildMode".
     /// </summary>
@@ -270,6 +446,38 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "BuildMode/LeftClick".
         /// </summary>
         public InputAction @LeftClick => m_Wrapper.m_BuildMode_LeftClick;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressA".
+        /// </summary>
+        public InputAction @KeypressA => m_Wrapper.m_BuildMode_KeypressA;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressS".
+        /// </summary>
+        public InputAction @KeypressS => m_Wrapper.m_BuildMode_KeypressS;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressD".
+        /// </summary>
+        public InputAction @KeypressD => m_Wrapper.m_BuildMode_KeypressD;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressF".
+        /// </summary>
+        public InputAction @KeypressF => m_Wrapper.m_BuildMode_KeypressF;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressJ".
+        /// </summary>
+        public InputAction @KeypressJ => m_Wrapper.m_BuildMode_KeypressJ;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressK".
+        /// </summary>
+        public InputAction @KeypressK => m_Wrapper.m_BuildMode_KeypressK;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressL".
+        /// </summary>
+        public InputAction @KeypressL => m_Wrapper.m_BuildMode_KeypressL;
+        /// <summary>
+        /// Provides access to the underlying input action "BuildMode/KeypressSemiColon".
+        /// </summary>
+        public InputAction @KeypressSemiColon => m_Wrapper.m_BuildMode_KeypressSemiColon;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -305,6 +513,30 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @LeftClick.started += instance.OnLeftClick;
             @LeftClick.performed += instance.OnLeftClick;
             @LeftClick.canceled += instance.OnLeftClick;
+            @KeypressA.started += instance.OnKeypressA;
+            @KeypressA.performed += instance.OnKeypressA;
+            @KeypressA.canceled += instance.OnKeypressA;
+            @KeypressS.started += instance.OnKeypressS;
+            @KeypressS.performed += instance.OnKeypressS;
+            @KeypressS.canceled += instance.OnKeypressS;
+            @KeypressD.started += instance.OnKeypressD;
+            @KeypressD.performed += instance.OnKeypressD;
+            @KeypressD.canceled += instance.OnKeypressD;
+            @KeypressF.started += instance.OnKeypressF;
+            @KeypressF.performed += instance.OnKeypressF;
+            @KeypressF.canceled += instance.OnKeypressF;
+            @KeypressJ.started += instance.OnKeypressJ;
+            @KeypressJ.performed += instance.OnKeypressJ;
+            @KeypressJ.canceled += instance.OnKeypressJ;
+            @KeypressK.started += instance.OnKeypressK;
+            @KeypressK.performed += instance.OnKeypressK;
+            @KeypressK.canceled += instance.OnKeypressK;
+            @KeypressL.started += instance.OnKeypressL;
+            @KeypressL.performed += instance.OnKeypressL;
+            @KeypressL.canceled += instance.OnKeypressL;
+            @KeypressSemiColon.started += instance.OnKeypressSemiColon;
+            @KeypressSemiColon.performed += instance.OnKeypressSemiColon;
+            @KeypressSemiColon.canceled += instance.OnKeypressSemiColon;
         }
 
         /// <summary>
@@ -325,6 +557,30 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @LeftClick.started -= instance.OnLeftClick;
             @LeftClick.performed -= instance.OnLeftClick;
             @LeftClick.canceled -= instance.OnLeftClick;
+            @KeypressA.started -= instance.OnKeypressA;
+            @KeypressA.performed -= instance.OnKeypressA;
+            @KeypressA.canceled -= instance.OnKeypressA;
+            @KeypressS.started -= instance.OnKeypressS;
+            @KeypressS.performed -= instance.OnKeypressS;
+            @KeypressS.canceled -= instance.OnKeypressS;
+            @KeypressD.started -= instance.OnKeypressD;
+            @KeypressD.performed -= instance.OnKeypressD;
+            @KeypressD.canceled -= instance.OnKeypressD;
+            @KeypressF.started -= instance.OnKeypressF;
+            @KeypressF.performed -= instance.OnKeypressF;
+            @KeypressF.canceled -= instance.OnKeypressF;
+            @KeypressJ.started -= instance.OnKeypressJ;
+            @KeypressJ.performed -= instance.OnKeypressJ;
+            @KeypressJ.canceled -= instance.OnKeypressJ;
+            @KeypressK.started -= instance.OnKeypressK;
+            @KeypressK.performed -= instance.OnKeypressK;
+            @KeypressK.canceled -= instance.OnKeypressK;
+            @KeypressL.started -= instance.OnKeypressL;
+            @KeypressL.performed -= instance.OnKeypressL;
+            @KeypressL.canceled -= instance.OnKeypressL;
+            @KeypressSemiColon.started -= instance.OnKeypressSemiColon;
+            @KeypressSemiColon.performed -= instance.OnKeypressSemiColon;
+            @KeypressSemiColon.canceled -= instance.OnKeypressSemiColon;
         }
 
         /// <summary>
@@ -386,5 +642,61 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLeftClick(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressA" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressA(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressS" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressS(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressD" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressD(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressF" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressF(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressJ" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressJ(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressK" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressK(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressL" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressL(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "KeypressSemiColon" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnKeypressSemiColon(InputAction.CallbackContext context);
     }
 }

@@ -6,7 +6,7 @@ public enum GAME_STATE
 {
     PAUSED,
     BUILD,
-    MOVE
+    SHIP
 }
 public class GameManager : MonoBehaviour
 {
@@ -19,6 +19,8 @@ public class GameManager : MonoBehaviour
 
     public delegate void OnStartShipMode();
     public OnStartShipMode onStartShipMode;
+
+    
 
 
     public static GameManager instance;
@@ -39,5 +41,11 @@ public class GameManager : MonoBehaviour
     {
         State = GAME_STATE.BUILD;
         onStartBuildMode?.Invoke();
+    }
+
+    public void EnterShipMode()
+    {
+        State = GAME_STATE.SHIP;
+        onStartShipMode?.Invoke();
     }
 }
