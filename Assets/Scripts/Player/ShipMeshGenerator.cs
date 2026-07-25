@@ -120,6 +120,20 @@ public class ShipMeshGenerator : MonoBehaviour
 
     }
 
+
+    public void ResetMesh()
+    {
+        MeshFilter mf = GetComponent<MeshFilter>();
+
+        if(mf.mesh != null)
+        {
+            Destroy(mf.mesh);
+            mf.sharedMesh = null;
+        }
+        PrepareMesh();
+
+    }
+
     private void GenerateEdges()
     {
         edges = new Edge[vertices.Length];

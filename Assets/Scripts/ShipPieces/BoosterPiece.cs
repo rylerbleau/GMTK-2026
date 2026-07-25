@@ -50,7 +50,6 @@ public class BoosterPiece : PieceBase
             Mathf.Cos(angle * Mathf.Deg2Rad),
             Mathf.Sin(angle * Mathf.Deg2Rad));
 
-        Debug.Log(angle + " " + direction);
 
         Debug.DrawRay(transform.position, direction * 100.0f, Color.cyan);
 
@@ -59,7 +58,7 @@ public class BoosterPiece : PieceBase
 
         if(GameManager.instance.State == GAME_STATE.SHIP)
         {
-            Debug.Log("setting sprites");
+         
             time += Time.deltaTime;
             if(time >= flameSwapTime)
             {

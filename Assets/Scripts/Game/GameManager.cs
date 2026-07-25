@@ -6,10 +6,11 @@ using UnityEngine;
 
 public enum GAME_STATE
 {
-    PAUSED,
+    MAIN_MENU,
     BUILD,
     SHIP,
-    TRANSITION
+    PRESENT_LEVEL,
+    LEVEL_COMPLETE
 }
 public class GameManager : MonoBehaviour
 {
@@ -30,7 +31,13 @@ public class GameManager : MonoBehaviour
     public OnStartShipMode onStartShipMode;
 
     public delegate void OnStartGame();
-    public OnStartGame onStartGame; 
+    public OnStartGame onStartGame;
+
+    public delegate void OnLevelComplete();
+    public OnStartGame onLevelComplete;
+
+    public delegate void OnBeginMainMenu();
+    public OnLevelComplete onBeginMainMenu;
 
 
     public static GameManager instance;
@@ -38,7 +45,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        State = GAME_STATE.PAUSED;
+        State = GAME_STATE.MAIN_MENU;
         if(instance == null)
         {
             instance = this;
@@ -52,12 +59,12 @@ public class GameManager : MonoBehaviour
         State = GAME_STATE.BUILD;
         onStartBuildMode?.Invoke();
 
-        cameraController.StartCameraMovement("Default");
+        cameraController.StartCameraMovement("Build");
     }
 
     public void PrepareForBuildMode()
     {
-        State = GAME_STATE.TRANSITION;
+        State = GAME_STATE.PRESENT_LEVEL;
         onPrepareForBuildMode?.Invoke();
 
         cameraController.StartCameraMovement("LevelOverview");
@@ -77,7 +84,19 @@ public class GameManager : MonoBehaviour
         State = GAME_STATE.SHIP;
         onStartShipMode?.Invoke();
 
-        cameraController.StartCameraMovement("LevelOverview");
+        cameraController.StartCameraMovement("Ship");
+    }
+
+    public void LevelCompleted()
+    {
+        State = GAME_STATE.LEVEL_COMPLETE;
+        onLevelComplete?.Invoke();
+    }
+
+    public void BeginMainMenu()
+    {
+        State = GAME_STATE.MAIN_MENU;
+        onBeginMainMenu?.Invoke();
     }
 
     public void QuitGame()

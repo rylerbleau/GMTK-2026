@@ -13,11 +13,14 @@ public class SplashUIManager : MonoBehaviour
     private void Start()
     {
         GameManager.instance.onStartGame += GetRidOfUI;
+        GameManager.instance.onBeginMainMenu += StartUI;
     }
 
     private void OnDisable()
     {
+
         GameManager.instance.onStartGame -= GetRidOfUI;
+        GameManager.instance.onBeginMainMenu -= StartUI;
 
     }
 
@@ -32,9 +35,15 @@ public class SplashUIManager : MonoBehaviour
 
     private void StartUI()
     {
+
+        Debug.Log("starting ui");
         planet.ResetUI();
+        planet.gameObject.SetActive(true);
+        button1.ResetUI();
         button1.gameObject.SetActive(true);
+        button2.ResetUI();
         button2.gameObject.SetActive(true);
+        button3.ResetUI();
         button3.gameObject.SetActive(true);
 
     }

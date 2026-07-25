@@ -16,6 +16,8 @@ public class UIButtonOrbit : MonoBehaviour
     private Vector2 vel;
     private Vector2 startingPos;
 
+    private float startingAngle;
+
     private RectTransform rt;
 
 
@@ -24,13 +26,15 @@ public class UIButtonOrbit : MonoBehaviour
         homingTarget = orbittingPosition;
         rt = GetComponent<RectTransform>();
         startingPos = rt.anchoredPosition;
+        startingAngle = angle;
         
     }
 
 
-    private void RestartUI()
+    public void ResetUI()
     {
         rt.anchoredPosition = startingPos;
+        angle = startingAngle;
     }
 
 

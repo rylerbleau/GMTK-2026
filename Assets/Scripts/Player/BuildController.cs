@@ -34,6 +34,8 @@ public class BuildController : MonoBehaviour
     // other
     private PlayerControls playerControls;
     public static BuildController instance;
+    private Vector3 originPosition;
+    private Quaternion originRotation;
 
     // build Timer
     [SerializeField] private float timeToBuild;
@@ -56,9 +58,13 @@ public class BuildController : MonoBehaviour
         playerControls = new PlayerControls();
         snapMarkerObject = Instantiate(snapMarkerPrefab);
         snapMarkerObject.SetActive(false);
+        originPosition = transform.position;
+        originRotation = transform.rotation;
         snapMarker = snapMarkerObject.GetComponent<SnapMarker>();
         GameManager.instance.onStartBuildMode += StartBuildMode;
         GameManager.instance.onPrepareForBuildMode += PrepareForBuildMode;
+        GameManager.instance.onBeginMainMenu += ResetBuild;
+
 
         if(snapPointsPerEdge > 0)
         {
@@ -72,6 +78,8 @@ public class BuildController : MonoBehaviour
     {
         GameManager.instance.onStartBuildMode += StartBuildMode;
         GameManager.instance.onPrepareForBuildMode -= PrepareForBuildMode;
+        GameManager.instance.onBeginMainMenu -= ResetBuild;
+
 
 
     }
@@ -145,6 +153,29 @@ public class BuildController : MonoBehaviour
         curTime = timeToBuild;
         nextWholeNum = (int)curTime;
 
+    }
+
+
+    private void ResetBuild()
+    {
+        GetComponent<ShipMeshGenerator>().ResetMesh();
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        rb.freezeRotation = true;
+        rb.linearVelocity = Vector3.zero;
+        rb.freezeRotation = false;
+
+        snapMarkerObject.SetActive(false);
+        transform.position = Vector3.zero;
+        transform.rotation = Quaternion.identity;
+
+        for(int i = 0;i < activePieces.Length;i++)
+        {
+            if (activePieces[i] == null) continue;
+            Destroy(activePieces[i].gameObject);
+            activePieces[i] = null;
+        }
+
+        
     }
 
     public void SetAttachedPiece(GameObject prefab)

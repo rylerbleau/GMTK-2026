@@ -26,13 +26,16 @@ public class CameraController : MonoBehaviour
 
     [SerializeField] private CinemachineCamera cinemachineCam;
 
-    private CamMoveData defaultCamMoveData;
+    private CamMoveData buildCamData;
+    private CamMoveData shipCamData;
 
 
     private void Start()
     {
         targetOrtho = cinemachineCam.Lens.OrthographicSize;
-        defaultCamMoveData = new CamMoveData(cinemachineCam.Target.TrackingTarget, cinemachineCam.Lens.OrthographicSize);
+        buildCamData = new CamMoveData(cinemachineCam.Target.TrackingTarget, cinemachineCam.Lens.OrthographicSize);
+        shipCamData = buildCamData;
+        shipCamData.targetOrtho *= 1.5f;
 
         CameraMovement[] children = GetComponentsInChildren<CameraMovement>(true);
 
@@ -41,7 +44,8 @@ public class CameraController : MonoBehaviour
             cameraTargets.Add(child.gameObject.name, child.GetCamMoveData());
         }
         
-
+        cameraTargets.Add("Build", buildCamData);
+        cameraTargets.Add("Ship", shipCamData);
        
 
         
@@ -51,9 +55,8 @@ public class CameraController : MonoBehaviour
 
         CamMoveData movement = new CamMoveData();
 
-        if (key == "Default") movement = defaultCamMoveData;
-
-        else if (cameraTargets.TryGetValue(key, out CamMoveData _movement))
+        
+        if (cameraTargets.TryGetValue(key, out CamMoveData _movement))
         {
             movement = _movement;
 

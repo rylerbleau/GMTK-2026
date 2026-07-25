@@ -41,10 +41,19 @@ public class UIPlanetRotate : MonoBehaviour
 
     public void ResetUI()
     {
-        rt.sizeDelta = Vector2.one;
+        targetSize = bigSize;
+        startingSize = smallSize;
+        rt.sizeDelta = smallSize;
         t = 0;
         vel = 0;
         
+    }
+    public void GetRidOfUI()
+    {
+        startingSize = bigSize;
+        targetSize = smallSize;
+        t = 0f;
+        vel = 0f;
     }
 
     private void LerpSize(float dt)
@@ -62,13 +71,6 @@ public class UIPlanetRotate : MonoBehaviour
     }
 
 
-    public void GetRidOfUI()
-    {
-        startingSize = bigSize;
-        targetSize = smallSize;
-        t = 0f;
-        vel = 0f;
-    }
    
     private void FixedUpdate()
     {
