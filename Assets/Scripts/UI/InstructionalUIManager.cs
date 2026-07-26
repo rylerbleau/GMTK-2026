@@ -25,6 +25,7 @@ public class InstructionalUIManager : MonoBehaviour
         countdownTextObject.SetActive(false);
         GameManager.instance.onPrepareForBuildMode += PrepareForBuildMode;
         GameManager.instance.onStartBuildMode += StartBuildMode;
+        GameManager.instance.onRetryLevel += PrepareForBuildMode;
     }
 
 
@@ -32,6 +33,8 @@ public class InstructionalUIManager : MonoBehaviour
     {
         GameManager.instance.onPrepareForBuildMode -= PrepareForBuildMode;
         GameManager.instance.onStartBuildMode -= StartBuildMode;
+        GameManager.instance.onRetryLevel += PrepareForBuildMode;
+
 
     }
 
@@ -41,9 +44,14 @@ public class InstructionalUIManager : MonoBehaviour
         curTime = startingTime;
         nextWholeNum = (int)curTime;
         
+        Color c = countdownText.color;
+        c.a = 1;
+        countdownText.color = c;
+
         countingDown = true;
         prepTextObject.SetActive(false);
         countdownTextObject.SetActive(true);
+
     }
 
     private void PrepareForBuildMode()
@@ -72,6 +80,7 @@ public class InstructionalUIManager : MonoBehaviour
             UpdateTimerText("Lift Off!");
             GameManager.instance.EnterShipMode();
             StartCoroutine(FadeOut(3.0f));
+            countingDown = false;
             return;
         }
 

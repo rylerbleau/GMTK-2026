@@ -64,6 +64,7 @@ public class BuildController : MonoBehaviour
         GameManager.instance.onStartBuildMode += StartBuildMode;
         GameManager.instance.onPrepareForBuildMode += PrepareForBuildMode;
         GameManager.instance.onBeginMainMenu += ResetBuild;
+        GameManager.instance.onRetryLevel += RetryLevel;
 
 
         if(snapPointsPerEdge > 0)
@@ -79,6 +80,8 @@ public class BuildController : MonoBehaviour
         GameManager.instance.onStartBuildMode += StartBuildMode;
         GameManager.instance.onPrepareForBuildMode -= PrepareForBuildMode;
         GameManager.instance.onBeginMainMenu -= ResetBuild;
+        GameManager.instance.onRetryLevel -= RetryLevel;
+
 
 
 
@@ -155,6 +158,11 @@ public class BuildController : MonoBehaviour
 
     }
 
+    public void RetryBuild()
+    {
+
+    }
+
 
     private void ResetBuild()
     {
@@ -163,6 +171,9 @@ public class BuildController : MonoBehaviour
         rb.freezeRotation = true;
         rb.linearVelocity = Vector3.zero;
         rb.freezeRotation = false;
+
+        //ShipMeshGenerator shipMeshGenerator = this.GetComponent<ShipMeshGenerator>();
+        //edges = shipMeshGenerator.GetEdges();
 
         snapMarkerObject.SetActive(false);
         transform.position = Vector3.zero;
@@ -176,6 +187,34 @@ public class BuildController : MonoBehaviour
         }
 
         
+    }
+
+    private void RetryLevel()
+    {
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        rb.freezeRotation = true;
+        rb.linearVelocity = Vector3.zero;
+        rb.freezeRotation = false;
+
+        ShipMeshGenerator shipMeshGenerator = this.GetComponent<ShipMeshGenerator>();
+        edges = shipMeshGenerator.GetEdges();
+
+
+        snapMarkerObject.SetActive(false);
+        transform.position = Vector3.zero;
+        transform.rotation = Quaternion.identity;
+
+        for (int i = 0; i < activePieces.Length; i++)
+        {
+            if (activePieces[i] == null) continue;
+            Destroy(activePieces[i].gameObject);
+            activePieces[i] = null;
+        }
+
+        for (int i = 0; i< edges.Length; i++) 
+        {
+            edges[i].isValid = true;
+        }
     }
 
     public void SetAttachedPiece(GameObject prefab)

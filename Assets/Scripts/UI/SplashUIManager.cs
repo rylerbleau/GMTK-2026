@@ -4,6 +4,8 @@ using UnityEngine;
 public class SplashUIManager : MonoBehaviour
 {
     [SerializeField] private UIPlanetRotate planet;
+    [SerializeField] private UIPlanetRotate logo;
+
     [SerializeField] private UIButtonOrbit button1;
     [SerializeField] private UIButtonOrbit button2;
     [SerializeField] private UIButtonOrbit button3; 
@@ -27,6 +29,7 @@ public class SplashUIManager : MonoBehaviour
     private void GetRidOfUI()
     {
         planet.GetRidOfUI();
+        logo.GetRidOfUI();
         button1.gameObject.SetActive(false);
         button2.gameObject.SetActive(false);
         button3.gameObject.SetActive(false);
@@ -39,6 +42,8 @@ public class SplashUIManager : MonoBehaviour
         Debug.Log("starting ui");
         planet.ResetUI();
         planet.gameObject.SetActive(true);
+        logo.ResetUI();
+        logo.gameObject.SetActive(true);
         button1.ResetUI();
         button1.gameObject.SetActive(true);
         button2.ResetUI();
@@ -59,6 +64,7 @@ public class SplashUIManager : MonoBehaviour
     {
         Debug.Log("PREPARE BUILD MODE");
         planet.gameObject.SetActive(false);
-        GameManager.instance.PrepareForBuildMode();
+        logo.gameObject.SetActive(false);
+        GameManager.instance.StartLevel();
     }
 }

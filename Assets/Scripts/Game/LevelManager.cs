@@ -44,20 +44,20 @@ public class LevelManager : MonoBehaviour
         { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1 },
         { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
         { 1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1 },
+        { 1,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,1 },
         { 1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,1 },
         { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
         { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
-        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1 },
+        { 1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1 },
+        { 1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1 },
+        { 1,1,1,1,1,0,0,0,0,1,0,0,0,0,0,0,0,1 },
+        { 1,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1 },
+        { 1,0,2,0,1,0,0,0,0,1,0,0,1,0,0,0,0,1 },
+        { 1,0,0,0,1,0,0,0,1,1,0,0,1,0,0,0,0,1 },
+        { 1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1 },
+        { 1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1 },
+        { 1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,0,1 },
+        { 1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1 },
         { 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1 }
 
 
@@ -79,7 +79,7 @@ public class LevelManager : MonoBehaviour
     }
     private void Start()
     {
-        GameManager.instance.onPrepareForBuildMode += SpawnLevel;
+        GameManager.instance.onSpawnLevel += SpawnLevel;
         GameManager.instance.onBeginMainMenu += DisableAndDestroyLevel;
         
 
@@ -89,14 +89,14 @@ public class LevelManager : MonoBehaviour
 
     private void OnDisable()
     {
-        GameManager.instance.onPrepareForBuildMode -= SpawnLevel;
+        GameManager.instance.onSpawnLevel -= SpawnLevel;
         GameManager.instance.onBeginMainMenu -= DisableAndDestroyLevel;
 
     }
 
     public void LevelTargetHit()
     {
-        score += 10;
+        score += 1;
         Debug.Log("Target Hit, " + score + "/" + levelTargets.Count + " targets hit");
         if (score >= levelTargets.Count)
         {

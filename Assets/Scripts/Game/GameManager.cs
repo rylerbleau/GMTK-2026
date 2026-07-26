@@ -39,6 +39,12 @@ public class GameManager : MonoBehaviour
     public delegate void OnBeginMainMenu();
     public OnLevelComplete onBeginMainMenu;
 
+    public delegate void OnSpawnLevel();
+    public OnLevelComplete onSpawnLevel;
+
+    public delegate void OnRetryLevel();
+    public OnRetryLevel onRetryLevel;
+
 
     public static GameManager instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -62,13 +68,24 @@ public class GameManager : MonoBehaviour
         cameraController.StartCameraMovement("Build");
     }
 
-    public void PrepareForBuildMode()
+    public void StartLevel()
     {
         State = GAME_STATE.PRESENT_LEVEL;
         onPrepareForBuildMode?.Invoke();
+        onSpawnLevel?.Invoke();
 
         cameraController.StartCameraMovement("LevelOverview");
         StartCoroutine(PauseOnLevelView());
+    }
+
+    public void RetryLevel()
+    {
+        State = GAME_STATE.PRESENT_LEVEL;
+        cameraController.StartCameraMovement("LevelOverview");
+        onRetryLevel?.Invoke();
+
+        StartCoroutine(PauseOnLevelView());
+
     }
 
     IEnumerator PauseOnLevelView()
@@ -91,6 +108,7 @@ public class GameManager : MonoBehaviour
     {
         State = GAME_STATE.LEVEL_COMPLETE;
         onLevelComplete?.Invoke();
+        Debug.Log("GAME WON");
     }
 
     public void BeginMainMenu()

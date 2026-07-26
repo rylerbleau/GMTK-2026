@@ -129,10 +129,10 @@ TextureImporter:
       name: SplashLogoImage_0
       rect:
         serializedVersion: 2
-        x: 749
-        y: 2099
-        width: 3602
-        height: 2502
+        x: 192
+        y: 709
+        width: 1557
+        height: 1153
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
