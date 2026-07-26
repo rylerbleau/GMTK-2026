@@ -106,7 +106,7 @@ public class ShipMeshGenerator : MonoBehaviour
         Mesh mesh = new Mesh();
         mesh.name = meshName;
 
-
+        GetComponent<PolygonCollider2D>().SetPath(0, verticesVec2);
 
         mesh.vertices = vertices;
         mesh.triangles = triangles;

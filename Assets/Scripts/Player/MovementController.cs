@@ -9,6 +9,8 @@ public class MovementController : MonoBehaviour
 {
     Rigidbody2D rb;
     private PieceBase[] activePieces;
+
+    [SerializeField] private Sprite[] keySprites = new Sprite[8];
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -29,6 +31,8 @@ public class MovementController : MonoBehaviour
         {
             if (activePieces[i] == null) continue;
             activePieces[i].SetParentRigidbody(rb);
+            if (keySprites[i] == null) continue;
+            activePieces[i].SetActiveKey(keySprites[i]);
         }
         
     }

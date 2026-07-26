@@ -7,9 +7,9 @@ public class BoosterPiece : PieceBase
     [SerializeField] private GameObject flameSpriteObject1;
     [SerializeField] private GameObject flameSpriteObject2;
     [SerializeField] private float flameSwapTime;
+    [SerializeField] private float boostForce = 5.0f;
 
     private bool boostActive;
-    private float boostForce = 1.0f;
 
     private float time = 0.0f;
 
@@ -68,5 +68,8 @@ public class BoosterPiece : PieceBase
             flameSpriteObject1.SetActive(flame1Active);
             flameSpriteObject2.SetActive(!flame1Active);
         }
+        base.onFixedUpdate(Time.deltaTime);
     }
+
+    
 }

@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteObject: {fileID: 4528180569916363029}
+  keySpriteObject: {fileID: 0}
   bulletSpawnOffset: 0.2
   bulletInitialVel: 15
   bulletPrefab: {fileID: 6237556667019087695, guid: ade243cdb3a936344a77f99f1a6b6a32, type: 3}
@@ -124,7 +125,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 8
+  m_SortingOrder: 2
   m_Sprite: {fileID: 821909282745053244, guid: 66bd3b7b9b998e54e9f5a5e3eeeccd44, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

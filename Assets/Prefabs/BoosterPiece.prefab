@@ -48,9 +48,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteObject: {fileID: 4528180569916363029}
+  keySpriteObject: {fileID: 0}
   flameSpriteObject1: {fileID: 8127981676052784557}
   flameSpriteObject2: {fileID: 8424673364133838919}
   flameSwapTime: 10
+  boostForce: 5
 --- !u!1 &4528180569916363029
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,7 +128,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 8
+  m_SortingOrder: 2
   m_Sprite: {fileID: 4483504832982471387, guid: 41283e75f3d030f4187c7932ac2ae4c8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

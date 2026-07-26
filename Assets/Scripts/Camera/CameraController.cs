@@ -35,7 +35,7 @@ public class CameraController : MonoBehaviour
         targetOrtho = cinemachineCam.Lens.OrthographicSize;
         buildCamData = new CamMoveData(cinemachineCam.Target.TrackingTarget, cinemachineCam.Lens.OrthographicSize);
         shipCamData = buildCamData;
-        shipCamData.targetOrtho *= 1.5f;
+        shipCamData.targetOrtho = 20.0f;
 
         CameraMovement[] children = GetComponentsInChildren<CameraMovement>(true);
 
